@@ -12,7 +12,6 @@ class LoginResponse {
   });
 
   factory LoginResponse.fromJson(Map<String, dynamic> json) {
-    // Safely convert status to bool
     bool parsedStatus;
     if (json['status'] is bool) {
       parsedStatus = json['status'];
@@ -29,15 +28,6 @@ class LoginResponse {
       user: json['user'] != null ? User.fromJson(json['user']) : null,
     );
   }
-
-  Map<String, dynamic> toJson() {
-    return {
-      'status': status,
-      'message': message,
-      'token': token,
-      'user': user?.toJson(),
-    };
-  }
 }
 
 class User {
@@ -45,11 +35,7 @@ class User {
   final String name;
   final String email;
 
-  User({
-    required this.id,
-    required this.name,
-    required this.email,
-  });
+  User({required this.id, required this.name, required this.email});
 
   factory User.fromJson(Map<String, dynamic> json) {
     return User(
@@ -57,13 +43,5 @@ class User {
       name: json['name'] ?? '',
       email: json['email'] ?? '',
     );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'name': name,
-      'email': email,
-    };
   }
 }

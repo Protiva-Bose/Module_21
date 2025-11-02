@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:module_t_oo/views/forgot_pass/verify_mail.dart';
 import 'package:provider/provider.dart';
 import '../../core/routes/route_names.dart';
 import '../../view_models/login_screen_viewmodel.dart';
 import '../home/home_screen.dart';
+import '../home/profile_details.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -85,7 +87,9 @@ class _LoginScreenState extends State<LoginScreen> {
                     Align(
                       alignment: Alignment.centerRight,
                       child: TextButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const VerifyMail()));
+                        },
                         child: const Text(
                           "Forgot Password?",
                           style: TextStyle(color: Colors.blueAccent),
@@ -118,7 +122,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           Navigator.pushReplacement(
                             context,
                             MaterialPageRoute(
-                              builder: (_) => const HomePage(),
+                              builder: (_) => const TaskListScreen(),
                             ),
                           );
                         } else {
