@@ -13,9 +13,9 @@ class CreateTaskScreen extends StatefulWidget {
 
 class _CreateTaskScreenState extends State<CreateTaskScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _titleCtrl = TextEditingController(text: 'Sofa');
-  final _descCtrl = TextEditingController(text: 'Comfortable to sit');
-  String _status = 'Completed';
+  final _titleCtrl = TextEditingController(text: 'Type title');
+  final _descCtrl = TextEditingController(text: 'Type Description...');
+  String _status = 'New';
 
   @override
   void dispose() {
@@ -39,7 +39,14 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Create Task')),
+      appBar: AppBar(
+        centerTitle: true,
+        toolbarHeight: 80,
+        title: const Text(
+          'Create Task',
+          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+        ),
+      ),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(16.0),
@@ -52,33 +59,38 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                   decoration: const InputDecoration(labelText: 'Title'),
                   validator: (v) => v!.isEmpty ? 'Required' : null,
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 20),
                 TextFormField(
                   controller: _descCtrl,
                   decoration: const InputDecoration(labelText: 'Description'),
                   validator: (v) => v!.isEmpty ? 'Required' : null,
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 20),
                 DropdownButtonFormField<String>(
                   value: _status,
                   items: const [
                     DropdownMenuItem(value: 'New', child: Text('New')),
-                    DropdownMenuItem(value: 'Completed', child: Text('Completed')),
-                    DropdownMenuItem(value: 'Cancelled', child: Text('Cancelled')),
-                    DropdownMenuItem(value: 'Pending', child: Text('Pending')),
+                    DropdownMenuItem(
+                      value: 'Completed',
+                      child: Text('Completed'),
+                    ),
+                    DropdownMenuItem(
+                      value: 'Cancelled',
+                      child: Text('Cancelled'),
+                    ),
                   ],
                   onChanged: (v) => setState(() => _status = v!),
                   decoration: const InputDecoration(labelText: 'Status'),
                 ),
-                const SizedBox(height: 24),
-        
+                const SizedBox(height: 70),
+
                 // Watch the ViewModel state
                 Consumer<CreateTaskViewModel>(
                   builder: (context, vm, child) {
                     if (vm.isLoading) {
                       return const CircularProgressIndicator();
                     }
-        
+
                     if (vm.error != null) {
                       return Column(
                         children: [
@@ -94,24 +106,44 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                         ],
                       );
                     }
-        
+
                     if (vm.createdTask != null) {
                       return Column(
                         children: [
-                          const Icon(Icons.check_circle, color: Colors.green, size: 48),
+                          const Icon(
+                            Icons.check_circle,
+                            color: Colors.green,
+                            size: 48,
+                          ),
                           Text('Task Created! ID: ${vm.createdTask!.id}'),
                           const SizedBox(height: 8),
+                          Text('Go Back Home',style: TextStyle(color: Colors.black,fontWeight: FontWeight.w600,fontSize: 16),),
+                          const SizedBox(height: 30),
                           ElevatedButton(
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.blueAccent,
+                              minimumSize: const Size(double.infinity, 50),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                            ),
                             onPressed: vm.reset,
-                            child: const Text('Create Another'),
+                            child: const Text('Create Another',style: TextStyle(color: Colors.white,fontWeight: FontWeight.w600,fontSize: 17),),
                           ),
                         ],
                       );
                     }
-        
+
                     return ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.blueAccent,
+                        minimumSize: const Size(double.infinity, 50),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
                       onPressed: _submit,
-                      child: const Text('Create Task'),
+                      child: Text('Create Task',style: TextStyle(color: Colors.white,fontWeight: FontWeight.w600,fontSize: 17),),
                     );
                   },
                 ),
